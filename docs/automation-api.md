@@ -1,5 +1,7 @@
 # Automation API — Transcript Processing Pipeline
 
+> **DEPRECATED (2026-12-04):** `/api/automation/*` and related Supabase tables were removed from `main`. This file is kept for historical reference only. See [blog-post-publishing.md](./blog-post-publishing.md) for the current MDX workflow.
+
 API endpoints for automated transcript ingestion and blog publishing. Authenticated via `X-API-Key` header (no browser session required).
 
 ## Authentication

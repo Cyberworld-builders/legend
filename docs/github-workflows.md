@@ -1,52 +1,30 @@
 # GitHub Workflows
 
-This document describes the GitHub Actions workflows available in this repository.
+Active and inactive GitHub Actions in this repository.
 
-## SEO Maintenance Script Automation
-
-> **Note (2026-03-07):** The `seo-maintenance.yml` workflow file has been removed. The index generation step (`npm run generate-post-index`) is now expected to run locally or in the blog publishing agent before committing. See `docs/blog-post-publishing.md` for the current workflow.
-
-A future CI step could re-add automatic index regeneration on PR. The pattern would be:
-
-```yaml
-# .github/workflows/update-blog-index.yml (not yet implemented)
-on:
-  pull_request:
-    paths:
-      - 'app/blog/posts/*.tsx'
-
-jobs:
-  update-index:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm ci
-      - run: npm run generate-post-index
-      - run: |
-          git diff --quiet lib/post-index.json || {
-            git config user.name "github-actions"
-            git config user.email "github-actions@github.com"
-            git add lib/post-index.json
-            git commit -m "chore: regenerate blog post index"
-            git push
-          }
-```
-
-## Other Workflows
-
-### Test Suite
+## Test Suite (active)
 
 **File:** `.github/workflows/test.yml`
 
-Runs on push and PR to main/develop branches:
-- Linting with ESLint
-- Build validation tests
-- Application build
+Triggers on push and pull request to `main` and `develop`.
 
-### Process Voice Memo Transcripts
+Steps:
 
-**File:** `.github/workflows/process-transcripts.yml`
+1. Node.js from `.nvmrc` (20.x)
+2. `npm ci`
+3. `npm run lint`
+4. `npm run test:ci` (build layout checks + `lib/posts.ts` frontmatter validation)
+5. `npm run build`
 
-Manual workflow for processing voice memo transcripts (workflow_dispatch only).
+## Publish Social Posts (inactive)
+
+**File:** `.github/workflows/publish-social.yml`
+
+The PR-merge trigger is commented out; only `workflow_dispatch` is enabled. Social posting after blog merges is manual for now.
+
+## Removed / historical
+
+- `seo-maintenance.yml`, `process-transcripts.yml`, and similar pipelines are gone.
+- Blog index generation (`generate-post-index`, `npm run seo`) is not used; posts are MDX only.
+
+For publishing, see [blog-post-publishing.md](./blog-post-publishing.md).

@@ -28,7 +28,8 @@ function normalizeValue(value: unknown): unknown {
   return value;
 }
 
-function validate(file: string, data: Record<string, unknown>): PostMeta {
+/** Validates frontmatter for `content/blog/<file>`; throws with file and field details. */
+export function validatePostFrontmatter(file: string, data: Record<string, unknown>): PostMeta {
   const errors: string[] = [];
   const meta: Record<string, unknown> = {};
 
@@ -81,7 +82,7 @@ export function loadPosts(): PostSource[] {
   const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.mdx')).sort();
   const posts = files.map((file) => {
     const { data, content } = matter(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'));
-    return { meta: validate(file, data), body: content, wordCount: countWords(content) };
+    return { meta: validatePostFrontmatter(file, data), body: content, wordCount: countWords(content) };
   });
 
   posts.sort((a, b) => {
@@ -92,4 +93,16 @@ export function loadPosts(): PostSource[] {
 
   cache = posts;
   return posts;
+}
+
+/** Validates every MDX post on disk (same rules as `next build`). */
+export function validateAllPostFiles(): void {
+  const files = fs.readdirSync(POSTS_DIR).filter((f) => f.endsWith('.mdx')).sort();
+  for (const file of files) {
+    const { data, content } = matter(fs.readFileSync(path.join(POSTS_DIR, file), 'utf8'));
+    validatePostFrontmatter(file, data);
+    if (!content.trim()) {
+      throw new Error(`Empty body in content/blog/${file}`);
+    }
+  }
 }
