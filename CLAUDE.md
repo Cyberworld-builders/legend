@@ -5,7 +5,7 @@ Static **Next.js 15** marketing site and blog for [cyberworldbuilders.com](https
 ## Canonical references
 
 - **Publishing posts:** `docs/blog-post-publishing.md`
-- **Node version:** `.nvmrc` (20), `package.json` `engines`, Docker `node:20-alpine`, CI uses `.nvmrc`
+- **Node version:** `.nvmrc` (24), `package.json` `engines`, Docker `node:24-alpine`, CI uses `.nvmrc` (Vercel requires Node 24+; 20.x was discontinued on Vercel in 2026-10)
 - **CI:** `.github/workflows/test.yml` — `npm run lint`, `npm run test:ci`, `npm run build`
 - **Vercel build:** `npm run lint && npm run build` (`vercel.json`)
 
