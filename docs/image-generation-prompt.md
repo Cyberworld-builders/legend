@@ -1,5 +1,7 @@
 # Image Generation Prompts for Blog Articles
 
+> **Note (2026-12-04):** Creative prompts only. Automated social publishing and some image pipelines were removed; optional local generation may use `npm run generate-social-image` (Puppeteer). Post images are referenced from `public/images/` via `headerImage` / `socialImage` in MDX frontmatter — see [blog-post-publishing.md](./blog-post-publishing.md).
+
 ## Header Image (Hero Image) Generation Prompt
 
 ```

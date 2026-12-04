@@ -26,6 +26,7 @@ publishedDate: "2026-10-09"
 modifiedDate: "2026-10-09"
 headerImage: /images/post-title-here-hero.png
 socialImage: /images/post-title-here-hero.png
+socialImageAlt: "Short description of the social/OG image"
 canonicalUrl: https://cyberworldbuilders.com/blog/post-title-here
 category: Technology
 series: Entertainment Technology
@@ -69,12 +70,16 @@ field.
 | `slug` | yes | must equal the filename without `.mdx` |
 | `publishedDate` | yes | `YYYY-MM-DD`; quote it |
 | `modifiedDate` | no | `YYYY-MM-DD`; defaults to `publishedDate` |
-| `headerImage`, `socialImage`, `canonicalUrl`, `category`, `series`, `language` | no | strings |
+| `headerImage`, `socialImage`, `socialImageAlt`, `canonicalUrl`, `category`, `series`, `language` | no | strings; `socialImageAlt` is alt text for the OG/social image |
 | `topics`, `tags`, `keywords` | no | lists of strings; tags and keywords become `/blog/tag/<slug>` pages |
 | `isDraft`, `isFeatured` | no | `true`/`false`; drafts are not built |
 | `priority` | no | number; breaks ties between posts published the same day |
 
-Any other field is rejected.
+Any other field is rejected (including `author` — site author metadata is set in
+`lib/post-metadata.tsx`, not per-post frontmatter).
+
+Strict validation runs in `npm run test:ci` via `__tests__/blog-frontmatter.test.ts`,
+which calls the same `validatePostFrontmatter` logic in `lib/posts.ts` used at build time.
 
 ### Body rules
 

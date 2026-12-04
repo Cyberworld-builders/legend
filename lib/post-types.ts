@@ -17,14 +17,4 @@ export interface PostMeta {
   isFeatured?: boolean;
   priority?: number;
   language?: string;
-  author?: {
-    name?: string;
-    email?: string;
-    url?: string;
-    social?: {
-      twitter?: string;
-      github?: string;
-      linkedin?: string;
-    };
-  };
 }

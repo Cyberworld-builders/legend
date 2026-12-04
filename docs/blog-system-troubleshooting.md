@@ -1,6 +1,6 @@
 # Blog System Troubleshooting & Changes
 
-> **DEPRECATED (2026-03-07):** This document describes the old markdown-based blog pipeline which has been fully replaced by direct TSX components. For the current system, see **`docs/blog-post-publishing.md`**.
+> **DEPRECATED (2026-12-04):** Troubleshooting for removed markdown→TSX and index-generation tooling. See [blog-post-publishing.md](./blog-post-publishing.md).
 
 ## Overview
 

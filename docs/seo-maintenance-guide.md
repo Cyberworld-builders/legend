@@ -1,5 +1,7 @@
 # SEO Maintenance Guide
 
+> **DEPRECATED (2026-12-04):** References `lastReviewedDate`, `npm run seo`, and scripts that no longer exist. For publishing and frontmatter, see [blog-post-publishing.md](./blog-post-publishing.md).
+
 ## Overview
 
 This document provides instructions for maintaining and updating the SEO features implemented in this branch. As your blog grows and evolves, these features will need periodic updates to remain effective and accurate.

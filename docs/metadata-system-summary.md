@@ -1,6 +1,6 @@
 # Post Metadata System Implementation Summary
 
-> **DEPRECATED (2026-03-07):** This document describes the old YAML frontmatter + markdown pipeline. The blog now uses direct TSX components with `export const metadata: PostMeta` objects. For the current system, see **`docs/blog-post-publishing.md`**.
+> **DEPRECATED (2026-12-04):** Describes removed pipelines (`lastReviewedDate`, file-date fallbacks, generated indexes). Posts are MDX in `content/blog/` validated by `lib/posts.ts`. See [blog-post-publishing.md](./blog-post-publishing.md).
 
 ## Overview
 

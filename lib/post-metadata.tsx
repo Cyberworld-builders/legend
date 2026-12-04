@@ -32,16 +32,6 @@ export interface PostWithMetadata {
   Component: React.ComponentType;
 }
 
-const DEFAULT_AUTHOR = {
-  name: 'Jay Long',
-  email: 'contact@cyberworldbuilders.com',
-  url: 'https://cyberworldbuilders.com',
-  social: {
-    twitter: 'https://x.com/cyberbuilders',
-    github: 'https://github.com/CyberWorld-builders',
-  },
-};
-
 /**
  * Get all published posts (for listings, sitemap, etc.), newest first.
  */
@@ -93,7 +83,6 @@ export async function getAllPostsWithMetadata(): Promise<PostWithMetadata[]> {
       isDraft: entry.isDraft,
       isFeatured: entry.isFeatured,
       priority: entry.priority,
-      author: DEFAULT_AUTHOR,
     },
     Component: () => null,
   }));
@@ -132,7 +121,7 @@ export async function getPostBySlug(slug: string): Promise<{ metadata: PostMeta;
   );
 
   return {
-    metadata: { ...post.meta, author: DEFAULT_AUTHOR },
+    metadata: post.meta,
     Component,
   };
 }

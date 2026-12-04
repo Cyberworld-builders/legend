@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
       type: 'article',
       publishedTime: publishInstant(metadata.publishedDate),
       modifiedTime: publishInstant(metadata.modifiedDate),
-      authors: [metadata.author?.name || 'Jay Long'],
+      authors: ['Jay Long'],
       siteName: 'CyberWorld Builders',
       images: [ogImage],
     },
